@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ديوان الشوكولا - قائمة المنتجات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #1a0f0a;
+    --bg-2: #2a1810;
+    --card: #3a2418;
+    --card-hover: #4a2e1f;
+    --gold: #d4a574;
+    --gold-bright: #f4c98a;
+    --cream: #f5e6d3;
+    --text: #f5e6d3;
+    --text-dim: #c9a98c;
+    --accent: #8b4513;
+    --danger: #c0392b;
+    --success: #27ae60;
+    --whatsapp: #25d366;
+    --shadow: 0 8px 24px rgba(0,0,0,0.4);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Tajawal', sans-serif;
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+  body {
+    background: radial-gradient(circle at top, var(--bg-2) 0%, var(--bg) 60%);
+    padding-bottom: 180px;
+  }
+  header {
+    padding: 32px 16px 24px;
+    text-align: center;
+    border-bottom: 1px solid rgba(212,165,116,0.2);
+  }
+  .brand-logo {
+    font-size: 48px;
+    margin-bottom: 8px;
+  }
+  h1 {
+    font-size: 32px;
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-bright) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 4px;
+  }
+  .tagline {
+    color: var(--text-dim);
+    font-size: 14px;
+    letter-spacing: 1px;
+  }
+  main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 24px 16px;
+  }
+  .section-title {
+    color: var(--gold);
+    font-size: 22px;
+    font-weight: 700;
+    margin: 28px 0 16px;
+    padding-right: 12px;
+    border-right: 4px solid var(--gold);
+  }
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 14px;
+  }
+  .product {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(212,165,116,0.15);
+    transition: transform 0.2s, border-color 0.2s;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .product:hover {
+    border-color: var(--gold);
+    transform: translateY(-2px);
+  }
+  .product.selected {
+    border-color: var(--gold-bright);
+    background: var(--card-hover);
+    box-shadow: 0 0 0 2px var(--gold), var(--shadow);
+  }
+  .product-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .product-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--cream);
+  }
+  .product-weight {
+    background: rgba(212,165,116,0.15);
+    color: var(--gold);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .product-filling {
+    color: var(--text-dim);
+    font-size: 14px;
+  }
+  .product-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .price {
+    color: var(--gold-bright);
+    font-size: 20px;
+    font-weight: 900;
+  }
+  .price-unit {
+    color: var(--text-dim);
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .qty-controls {
+    display: flex;
+    align-items: center;
+    background: var(--bg-2);
+    border-radius: 999px;
+    padding: 4px;
+    border: 1px solid rgba(212,165,116,0.2);
+  }
+  .qty-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--gold);
+    border: none;
+    font-size: 20px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s;
+    font-family: inherit;
+  }
+  .qty-btn:hover { background: rgba(212,165,116,0.15); }
+  .qty-btn:active { transform: scale(0.92); }
+  .qty-value {
+    min-width: 32px;
+    text-align: center;
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--cream);
+  }
+  .qty-value.zero { color: var(--text-dim); }
+
+  .customer-section {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 20px;
+    margin-top: 32px;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(212,165,116,0.15);
+  }
+  .form-group {
+    margin-bottom: 16px;
+  }
+  .form-group label {
+    display: block;
+    color: var(--gold);
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .form-group input,
+  .form-group textarea {
+    width: 100%;
+    background: var(--bg-2);
+    border: 1px solid rgba(212,165,116,0.25);
+    color: var(--text);
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-family: inherit;
+    transition: border-color 0.2s;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus {
+    outline: none;
+    border-color: var(--gold);
+  }
+  .form-group textarea {
+    resize: vertical;
+    min-height: 70px;
+  }
+  .location-row {
+    display: flex;
+    gap: 8px;
+    align-items: stretch;
+  }
+  .location-row input { flex: 1; }
+  .geo-btn {
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 0 16px;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 14px;
+    white-space: nowrap;
+    transition: background 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .geo-btn:hover { background: #a0521e; }
+  .geo-btn:disabled { opacity: 0.6; cursor: wait; }
+  .geo-status {
+    font-size: 13px;
+    color: var(--text-dim);
+    margin-top: 8px;
+    min-height: 18px;
+  }
+  .geo-status.success { color: var(--success); }
+  .geo-status.error { color: var(--danger); }
+
+  .summary-bar {
+    position: fixed;
+    bottom: 0;
+    right: 0;
+    left: 0;
+    background: linear-gradient(180deg, rgba(26,15,10,0.95) 0%, var(--bg) 30%);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid rgba(212,165,116,0.3);
+    padding: 14px 16px;
+    z-index: 100;
+    box-shadow: 0 -8px 32px rgba(0,0,0,0.5);
+  }
+  .summary-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .summary-totals {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .summary-count {
+    color: var(--text-dim);
+    font-size: 13px;
+  }
+  .summary-total {
+    color: var(--gold-bright);
+    font-size: 22px;
+    font-weight: 900;
+  }
+  .send-btn {
+    background: var(--whatsapp);
+    color: white;
+    border: none;
+    padding: 14px 24px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: transform 0.15s, background 0.2s;
+    box-shadow: 0 4px 12px rgba(37,211,102,0.3);
+  }
+  .send-btn:hover { background: #1fb854; transform: translateY(-1px); }
+  .send-btn:active { transform: translateY(0); }
+  .send-btn:disabled {
+    background: #555;
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
+  }
+  .wa-icon {
+    width: 22px;
+    height: 22px;
+    fill: white;
+  }
+
+  .toast {
+    position: fixed;
+    top: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--danger);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-weight: 700;
+    z-index: 200;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s, top 0.3s;
+    box-shadow: var(--shadow);
+  }
+  .toast.show {
+    opacity: 1;
+    top: 40px;
+  }
+
+  footer {
+    text-align: center;
+    color: var(--text-dim);
+    font-size: 13px;
+    padding: 20px;
+    border-top: 1px solid rgba(212,165,116,0.1);
+    margin-top: 24px;
+  }
+
+  @media (max-width: 480px) {
+    h1 { font-size: 26px; }
+    .brand-logo { font-size: 40px; }
+    .section-title { font-size: 18px; }
+    .product-title { font-size: 15px; }
+    .price { font-size: 18px; }
+    .summary-total { font-size: 18px; }
+    .send-btn { padding: 12px 18px; font-size: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand-logo">🍫</div>
+  <h1>ديوان الشوكولا</h1>
+  <div class="tagline">Diwan Al-Shocola — قائمة المنتجات</div>
+</header>
+
+<main>
+  <div class="section-title">القطع الصغيرة (12غ / 25غ)</div>
+  <div class="product-grid" id="grid-small"></div>
+
+  <div class="section-title">قطع الشوكلا (1 كغ)</div>
+  <div class="product-grid" id="grid-bars"></div>
+
+  <div class="customer-section">
+    <div class="section-title" style="margin-top:0">معلومات الزبون</div>
+
+    <div class="form-group">
+      <label for="cust-name">الاسم الكامل *</label>
+      <input type="text" id="cust-name" placeholder="مثال: أحمد محمد" autocomplete="name">
+    </div>
+
+    <div class="form-group">
+      <label for="cust-phone">رقم الهاتف *</label>
+      <input type="tel" id="cust-phone" placeholder="مثال: 0991234567" autocomplete="tel" dir="ltr">
+    </div>
+
+    <div class="form-group">
+      <label for="cust-address">العنوان / الموقع *</label>
+      <div class="location-row">
+        <input type="text" id="cust-address" placeholder="المدينة، الحي، الشارع، رقم المبنى">
+        <button type="button" class="geo-btn" id="btn-geo">
+          📍 موقعي
+        </button>
+      </div>
+      <div class="geo-status" id="geo-status"></div>
+    </div>
+
+    <div class="form-group">
+      <label for="cust-notes">ملاحظات إضافية (اختياري)</label>
+      <textarea id="cust-notes" placeholder="مثلاً: التوصيل بعد الساعة 5 مساءً"></textarea>
+    </div>
+  </div>
+</main>
+
+<div class="summary-bar">
+  <div class="summary-inner">
+    <div class="summary-totals">
+      <span class="summary-count" id="summary-count">لم تختر أي منتج</span>
+      <span class="summary-total" id="summary-total">0 ل.س.ج</span>
+    </div>
+    <button class="send-btn" id="btn-send" disabled>
+      <svg class="wa-icon" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+      إرسال الطلب
+    </button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<footer>
+  © ديوان الشوكولا · جميع الحقوق محفوظة
+</footer>
+
+<script>
+  const WHATSAPP_NUMBER = '963991660229';
+
+  const PRODUCTS_SMALL = [
+    { id: 's1',  category: 'شوكولا بالحليب أو بيضاء', filling: 'شوكولا البندق',          weight: '12غ', price: 17  },
+    { id: 's2',  category: 'شوكولا بالحليب أو بيضاء', filling: 'بيستاشيو',                weight: '12غ', price: 28  },
+    { id: 's3',  category: 'شوكولا بالحليب أو بيضاء', filling: 'لوز',                     weight: '12غ', price: 19  },
+    { id: 's4',  category: 'شوكولا بالحليب أو بيضاء', filling: 'شوكولا البندق مع اللوز', weight: '12غ', price: 20  },
+    { id: 's5',  category: 'شوكولا دارك',              filling: 'شوكولا البندق',          weight: '12غ', price: 20  },
+    { id: 's6',  category: 'شوكولا دارك',              filling: 'بيستاشيو',                weight: '12غ', price: 32  },
+    { id: 's7',  category: 'شوكولا دارك',              filling: 'لوز',                     weight: '12غ', price: 26  },
+    { id: 's8',  category: 'شوكولا دارك',              filling: 'شوكولا البندق مع اللوز', weight: '12غ', price: 28  },
+    { id: 's9',  category: 'كاتي كيك',                 filling: 'شوكولا البندق أو فواكه', weight: '25غ', price: 42  },
+    { id: 's10', category: 'كاتي كيك',                 filling: 'بالبيستاشيو',             weight: '25غ', price: 58  },
+  ];
+
+  const PRODUCTS_BARS = [
+    { id: 'b1', category: 'شوكولا بالحليب أو بيضاء', filling: 'شوكولا البندق أو فواكه', weight: '1 كغ', price: 1750 },
+    { id: 'b2', category: 'شوكولا بالحليب أو بيضاء', filling: 'لوز',                     weight: '1 كغ', price: 1900 },
+    { id: 'b3', category: 'شوكولا بالحليب أو بيضاء', filling: 'بيستاشيو',                weight: '1 كغ', price: 2250 },
+    { id: 'b4', category: 'شوكولا دارك',              filling: 'دارك سادة',               weight: '1 كغ', price: 1850 },
+    { id: 'b5', category: 'شوكولا دارك',              filling: 'شوكولا البندق أو فواكه', weight: '1 كغ', price: 2000 },
+    { id: 'b6', category: 'شوكولا دارك',              filling: 'لوز',                     weight: '1 كغ', price: 2140 },
+    { id: 'b7', category: 'شوكولا دارك',              filling: 'بيستاشيو',                weight: '1 كغ', price: 2500 },
+  ];
+
+  const cart = {};
+  let geoCoords = null;
+
+  function formatPrice(n) {
+    return n.toLocaleString('ar-SY') + ' ل.س.ج';
+  }
+
+  function renderGrid(containerId, items) {
+    const container = document.getElementById(containerId);
+    container.innerHTML = items.map(p => `
+      <div class="product" id="prod-${p.id}">
+        <div class="product-header">
+          <div class="product-title">${p.category}</div>
+          <div class="product-weight">${p.weight}</div>
+        </div>
+        <div class="product-filling">الحشوة: ${p.filling}</div>
+        <div class="product-footer">
+          <div>
+            <div class="price">${formatPrice(p.price)}</div>
+            <div class="price-unit">للقطعة</div>
+          </div>
+          <div class="qty-controls">
+            <button class="qty-btn" data-action="dec" data-id="${p.id}" aria-label="نقص">−</button>
+            <span class="qty-value zero" id="qty-${p.id}">0</span>
+            <button class="qty-btn" data-action="inc" data-id="${p.id}" aria-label="زيادة">+</button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function getProduct(id) {
+    return [...PRODUCTS_SMALL, ...PRODUCTS_BARS].find(p => p.id === id);
+  }
+
+  function updateQty(id, delta) {
+    const cur = cart[id] || 0;
+    const next = Math.max(0, cur + delta);
+    if (next === 0) delete cart[id]; else cart[id] = next;
+
+    const qtyEl = document.getElementById('qty-' + id);
+    qtyEl.textContent = next;
+    qtyEl.classList.toggle('zero', next === 0);
+    document.getElementById('prod-' + id).classList.toggle('selected', next > 0);
+    updateSummary();
+  }
+
+  function updateSummary() {
+    let totalItems = 0;
+    let totalPrice = 0;
+    for (const id in cart) {
+      const p = getProduct(id);
+      totalItems += cart[id];
+      totalPrice += p.price * cart[id];
+    }
+    const countEl = document.getElementById('summary-count');
+    const totalEl = document.getElementById('summary-total');
+    const sendBtn = document.getElementById('btn-send');
+
+    if (totalItems === 0) {
+      countEl.textContent = 'لم تختر أي منتج';
+      sendBtn.disabled = true;
+    } else {
+      countEl.textContent = `${totalItems} قطعة في الطلب`;
+      sendBtn.disabled = false;
+    }
+    totalEl.textContent = formatPrice(totalPrice);
+  }
+
+  function showToast(msg, isError = true) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.style.background = isError ? 'var(--danger)' : 'var(--success)';
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3000);
+  }
+
+  function getLocation() {
+    const btn = document.getElementById('btn-geo');
+    const status = document.getElementById('geo-status');
+
+    if (!navigator.geolocation) {
+      status.textContent = 'المتصفح لا يدعم تحديد الموقع';
+      status.className = 'geo-status error';
+      return;
+    }
+    btn.disabled = true;
+    btn.textContent = '... جاري التحديد';
+    status.textContent = 'يرجى السماح للمتصفح بالوصول إلى موقعك';
+    status.className = 'geo-status';
+
+    navigator.geolocation.getCurrentPosition(
+      pos => {
+        geoCoords = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+        status.innerHTML = `✓ تم تحديد الموقع بنجاح <span dir="ltr">(${geoCoords.lat.toFixed(5)}, ${geoCoords.lng.toFixed(5)})</span>`;
+        status.className = 'geo-status success';
+        btn.disabled = false;
+        btn.textContent = '📍 تحديث الموقع';
+      },
+      err => {
+        let msg = 'تعذر تحديد الموقع. يرجى كتابة العنوان يدوياً.';
+        if (err.code === 1) msg = 'تم رفض إذن الموقع. يرجى كتابة العنوان يدوياً.';
+        status.textContent = msg;
+        status.className = 'geo-status error';
+        btn.disabled = false;
+        btn.textContent = '📍 موقعي';
+      },
+      { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }
+    );
+  }
+
+  function buildMessage() {
+    const name = document.getElementById('cust-name').value.trim();
+    const phone = document.getElementById('cust-phone').value.trim();
+    const address = document.getElementById('cust-address').value.trim();
+    const notes = document.getElementById('cust-notes').value.trim();
+
+    if (!name) { showToast('الرجاء إدخال الاسم'); document.getElementById('cust-name').focus(); return null; }
+    if (!phone) { showToast('الرجاء إدخال رقم الهاتف'); document.getElementById('cust-phone').focus(); return null; }
+    if (!address && !geoCoords) { showToast('الرجاء إدخال العنوان أو تحديد الموقع'); document.getElementById('cust-address').focus(); return null; }
+    if (Object.keys(cart).length === 0) { showToast('السلة فارغة'); return null; }
+
+    const lines = [];
+    lines.push('🍫 *طلب جديد - ديوان الشوكولا*');
+    lines.push('');
+    lines.push('👤 *الاسم:* ' + name);
+    lines.push('📞 *الهاتف:* ' + phone);
+    lines.push('');
+    lines.push('📦 *المنتجات:*');
+
+    let total = 0;
+    let itemNum = 1;
+    for (const id in cart) {
+      const p = getProduct(id);
+      const qty = cart[id];
+      const sub = p.price * qty;
+      total += sub;
+      lines.push(`${itemNum}. ${p.category} - ${p.filling} (${p.weight})`);
+      lines.push(`   ${qty} × ${formatPrice(p.price)} = *${formatPrice(sub)}*`);
+      itemNum++;
+    }
+
+    lines.push('');
+    lines.push('💰 *المجموع الكلي: ' + formatPrice(total) + '*');
+    lines.push('');
+    lines.push('📍 *العنوان:*');
+    if (address) lines.push(address);
+    if (geoCoords) {
+      lines.push('🗺️ موقع GPS:');
+      lines.push(`https://maps.google.com/?q=${geoCoords.lat},${geoCoords.lng}`);
+    }
+    if (notes) {
+      lines.push('');
+      lines.push('📝 *ملاحظات:*');
+      lines.push(notes);
+    }
+
+    return lines.join('\n');
+  }
+
+  function sendOrder() {
+    const msg = buildMessage();
+    if (!msg) return;
+    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+    window.open(url, '_blank');
+  }
+
+  document.addEventListener('click', e => {
+    const btn = e.target.closest('.qty-btn');
+    if (!btn) return;
+    const id = btn.dataset.id;
+    const delta = btn.dataset.action === 'inc' ? 1 : -1;
+    updateQty(id, delta);
+  });
+  document.getElementById('btn-geo').addEventListener('click', getLocation);
+  document.getElementById('btn-send').addEventListener('click', sendOrder);
+
+  renderGrid('grid-small', PRODUCTS_SMALL);
+  renderGrid('grid-bars', PRODUCTS_BARS);
+  updateSummary();
+</script>
+
+</body>
+</html>
